@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "**/.env": "deny",
+      "**/.env.*": "deny",
+      "backend/.env": "deny",
+      "backend/.env.example": "allow",
+      "*.env.example": "allow"
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      "**/.env": "deny",
+      "backend/.env": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "git commit *": "ask",
+      "git commit": "ask",
+      "git push *": "ask",
+      "git push": "ask",
+      "cat *.env*": "deny",
+      "cat backend/.env": "deny",
+      "grep *.env*": "deny",
+      "type *.env*": "deny",
+      "Get-Content *.env*": "deny"
+    }
+  }
+}
