@@ -1,5 +1,6 @@
 ---
 description: Explica cómo funciona un archivo, flujo o módulo sin modificar código
+agent: plan
 ---
 Explica de forma clara y visual (usando diagramas ASCII o Mermaid si ayuda) cómo funciona: $ARGUMENTS
 

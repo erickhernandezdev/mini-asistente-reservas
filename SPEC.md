@@ -83,9 +83,9 @@ Crea una nueva solicitud.
 }
 ```
 
-- `guestName`: string no vacío (min 2 chars, trim).
-- `room`: string no vacío (min 1 char, trim).
-- `description`: string no vacío (min 5 chars, trim).
+- `guestName`: string no vacío (min 2, max 60 chars, trim).
+- `room`: string no vacío (min 1, max 8 chars, trim).
+- `description`: string no vacío (min 5, max 512 chars, trim).
 - `category`, `priority`: requeridos (valores permitidos).
 - `status`: opcional (default `"pendiente"`).
 - **`201 Created`:** Objeto solicitud creado con `id`, `createdAt`, `updatedAt`.
@@ -136,6 +136,7 @@ Endpoint **desacoplado**: analiza el texto con el LLM desde el backend y **no es
 ## 4. Variables de entorno (`backend/.env.example`)
 
 - Mínimas requeridas: `PORT`, `DATABASE_URL` (ej. `"file:./dev.db"`) y `LLM_API_KEY` (vacío en `.env.example`).
+- `HOST` (por defecto `127.0.0.1`) y `CORS_ORIGIN` (por defecto `http://localhost:5173`): figuran en `.env.example`; si están vacías se usa el valor por defecto.
 - Variables adicionales del proveedor LLM (ej. modelo, timeout) las definirá la implementación según el servicio elegido y se documentarán en `backend/.env.example`.
 - El servidor debe arrancar normalmente aunque `LLM_API_KEY` esté vacío; solo `POST /api/ai/classify` responderá `503`.
 
