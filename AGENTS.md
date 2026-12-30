@@ -32,13 +32,13 @@ Aplicación interna para Recepción de un hotel que gestiona solicitudes de hué
 ## 5. Flujo de trabajo y pruebas
 
 - Trabajar por bloques pequeños: **DB → API + Tests CRUD → IA + Tests IA → Frontend**.
-- Toda feature del backend incluye pruebas de integración (Vitest + Supertest sobre `:memory:`, mockeando el LLM).
-- **No modificar `MEMORY.md`** salvo petición explícita. Si algo pasa a ser regla permanente, proponer moverlo a `AGENTS.md`.
+- Implementar pruebas de integración para los endpoints HTTP del backend (Vitest + Supertest sobre `:memory:`, mockeando el LLM).
+- **Actualizar `MEMORY.md` automáticamente** solo al cerrar un bloque completo o ante una decisión técnica relevante (máximo 1–2 bullets concisos, reemplazando información obsoleta en lugar de acumular historial). Si algo pasa a ser regla permanente, proponer moverlo a `AGENTS.md`.
 - Si detectas una mejora clara de arquitectura o una alternativa más simple respecto a `AGENTS.md`/`SPEC.md`, **propónmela antes de implementar** y espera mi aprobación.
 
 ## 6. Seguridad y restricciones
 
-- **NUNCA** leer, imprimir, modificar ni commitear `backend/.env` (ni guardar secretos/datos personales en `MEMORY.md`). Usar `backend/.env.example` solo con nombres de variables y valores vacíos.
+- El agente no debe leer, imprimir, modificar ni commitear `backend/.env` (ni guardar secretos/datos personales en `MEMORY.md`). Sin embargo, el proyecto si utiliza y carga el .env para obtener las credenciales. El agente debe usar `backend/.env.example` solo con nombres de variables y valores vacíos. En caso de requerirlo, el agente puede utilizar una DATABASE_URL temporal para comandos de verificación.
 - **NUNCA** exponer `LLM_API_KEY` ni llamar al LLM desde el frontend.
 - **NUNCA** ejecutar `git commit` ni `git push` sin confirmación explícita.
 - Mantener los cambios acotados a la tarea pedida; sin refactors no solicitados.

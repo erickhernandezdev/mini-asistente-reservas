@@ -6,6 +6,11 @@ node_modules
 
 # Prisma (backend)
 /backend/generated/prisma
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite*
 
 # Logs
 logs
