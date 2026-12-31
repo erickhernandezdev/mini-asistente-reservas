@@ -1,13 +1,14 @@
 import { z } from "zod";
 
-const categorySchema = z.enum(["limpieza", "restaurante", "transporte", "otro"]);
-const prioritySchema = z.enum(["baja", "media", "alta"]);
+export const categorySchema = z.enum(["limpieza", "restaurante", "transporte", "otro"]);
+export const prioritySchema = z.enum(["baja", "media", "alta"]);
+export const descriptionSchema = z.string().trim().min(5).max(512);
 const statusSchema = z.enum(["pendiente", "en_progreso", "resuelta"]);
 
 const requestFields = z.strictObject({
   guestName: z.string().trim().min(2).max(60),
   room: z.string().trim().min(1).max(8),
-  description: z.string().trim().min(5).max(512),
+  description: descriptionSchema,
   category: categorySchema,
   priority: prioritySchema,
   // El valor por defecto solo se aplica al crear; en PATCH sobrescribiría el estado.

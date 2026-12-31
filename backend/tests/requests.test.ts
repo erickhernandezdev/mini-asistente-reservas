@@ -1,9 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../src/app";
 import { createPrismaClient } from "../src/config/prisma";
+import { applyMigrations } from "./helpers/database";
 
 const prisma = createPrismaClient(":memory:");
 const app = createApp(prisma);
@@ -16,18 +15,7 @@ const validRequest = {
 };
 
 beforeAll(async () => {
-  const migrationsPath = resolve("prisma/migrations");
-  const migrations = readdirSync(migrationsPath, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
-
-  for (const migration of migrations) {
-    const sql = readFileSync(resolve(migrationsPath, migration, "migration.sql"), "utf8");
-    for (const statement of sql.split(/;\s*$/m).filter((part) => part.trim())) {
-      await prisma.$executeRawUnsafe(statement);
-    }
-  }
+  await applyMigrations(prisma);
 });
 
 beforeEach(async () => {
@@ -284,15 +272,6 @@ describe.each(["get", "patch", "delete"] as const)("IDs inválidos en %s", (meth
       expectError(response.body);
     },
   );
-});
-
-it("no implementa todavía el endpoint de clasificación", async () => {
-  const response = await request(app)
-    .post("/api/ai/classify")
-    .send({ description: "Solicita un taxi" })
-    .expect(404);
-  expectError(response.body);
-  expect(await prisma.request.count()).toBe(0);
 });
 
 it("oculta los detalles de errores inesperados", async () => {

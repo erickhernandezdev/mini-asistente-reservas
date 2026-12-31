@@ -6,7 +6,7 @@ import {
   updateRequestSchema,
 } from "../schemas/request.schema";
 import { RequestService } from "../services/request.service";
-import { NotFoundError } from "../middlewares/error.middleware";
+import { NotFoundError } from "../errors";
 
 export class RequestController {
   constructor(private readonly service: RequestService) {}

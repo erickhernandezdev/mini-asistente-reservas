@@ -38,12 +38,22 @@ El CRUD ofrece:
 - `PATCH /requests/:id`: actualiza uno o más campos.
 - `DELETE /requests/:id`: elimina una solicitud.
 
-Los contratos y valores permitidos están en `SPEC.md`. El endpoint de clasificación con IA aún no está implementado.
+Los contratos y valores permitidos están en `SPEC.md`.
 
-Para ejecutar las pruebas de integración del CRUD desde `backend/`:
+## Clasificación con IA
+
+`POST /api/ai/classify` recibe `{ "description": "Solicita un taxi al aeropuerto." }` y devuelve una sugerencia `{ "category": "transporte", "priority": "alta" }`. La descripción se recorta y debe tener entre 5 y 512 caracteres. El endpoint no crea ni modifica solicitudes; Recepción decide los valores finales al guardarlas.
+
+El backend envía solo la descripción a OpenRouter y valida con Zod la respuesta del modelo. Configura `LLM_API_KEY` con tu clave de OpenRouter. `LLM_MODEL` permite seleccionar otro modelo compatible con salidas estructuradas; si está vacío, se utiliza `nvidia/nemotron-3.5-super-vl:free`. La configuración se carga al arrancar el servidor, por lo que hay que reiniciarlo después de cambiarla. Revisa la compatibilidad, los precios y los límites del modelo antes de cambiarlo; no se cambia automáticamente a modelos de pago.
+
+El servidor arranca sin clave. La clasificación responde `503` si falta la clave, falla el proveedor, se agotan los 10 segundos de espera o la respuesta no es válida; el CRUD continúa disponible. Los modelos gratuitos pueden tener límites de uso o menor disponibilidad.
+
+**Privacidad:** el endpoint gratuito de NVIDIA advierte que registra el uso y que no se deben enviar datos personales ni confidenciales. Úsalo solo con datos ficticios; antes de procesar datos reales, revisa las condiciones de privacidad y elige un proveedor adecuado. Véase la [página del modelo en OpenRouter](https://openrouter.ai/nvidia/nemotron-3.5-super-vl%3Afree).
+
+Para ejecutar las pruebas de integración del CRUD y de IA desde `backend/`:
 
 ```sh
 npm test
 ```
 
-Las pruebas usan SQLite en memoria y no utilizan la base local ni las credenciales del proyecto.
+Las pruebas usan SQLite en memoria y simulan OpenRouter; no utilizan la base local ni las credenciales del proyecto y no hacen llamadas al LLM.

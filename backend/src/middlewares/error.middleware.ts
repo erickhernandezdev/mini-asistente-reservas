@@ -1,10 +1,9 @@
 import type { ErrorRequestHandler } from "express";
 import { z } from "zod";
 import { Prisma } from "../../generated/prisma/client";
+import { NotFoundError, ServiceUnavailableError } from "../errors";
 
 z.config(z.locales.es());
-
-export class NotFoundError extends Error {}
 
 export const errorMiddleware: ErrorRequestHandler = (
   error: unknown,
@@ -14,6 +13,11 @@ export const errorMiddleware: ErrorRequestHandler = (
 ) => {
   if (response.headersSent) {
     _next(error);
+    return;
+  }
+
+  if (error instanceof ServiceUnavailableError) {
+    response.status(503).json({ error: "Servicio de clasificación no disponible.", details: [] });
     return;
   }
 
