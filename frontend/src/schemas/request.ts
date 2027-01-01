@@ -39,6 +39,14 @@ export const requestRecordSchema = requestSchema.extend({
   updatedAt: z.iso.datetime({ offset: true }),
 });
 
+export const paginatedRequestsSchema = z.object({
+  items: z.array(requestRecordSchema),
+  page: z.number().int().positive(),
+  pageSize: z.number().int().min(1).max(50),
+  total: z.number().int().nonnegative(),
+  totalPages: z.number().int().nonnegative(),
+});
+
 export const classificationSchema = requestSchema.pick({
   category: true,
   priority: true,

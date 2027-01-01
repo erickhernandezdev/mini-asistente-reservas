@@ -2,6 +2,8 @@ import { useState } from "react";
 import Modal from "../components/Modal";
 import RequestForm from "../components/RequestForm";
 import RequestList from "../components/RequestList";
+import SearchFilters from "../components/SearchFilters";
+import Pagination from "../components/Pagination";
 import { api, ApiError } from "../services/api";
 import { useMobile } from "../hooks/useMobile";
 import { useRequests } from "../hooks/useRequests";
@@ -23,8 +25,23 @@ export default function DashboardPage() {
   const [form, setForm] = useState<RequestInput>(emptyRequest);
   const [initialForm, setInitialForm] = useState<RequestInput>(emptyRequest);
   const [editing, setEditing] = useState<RequestRecord | null>(null);
-  const { filters, requests, loading, listError, refresh, changeFilters } =
-    useRequests();
+  const {
+    filters,
+    search,
+    searchError,
+    page,
+    total,
+    totalPages,
+    requests,
+    hasData,
+    loading,
+    listError,
+    refresh,
+    changeFilters,
+    changeSearch,
+    clearFilters,
+    changePage,
+  } = useRequests();
   const { suggesting, suggested, aiMessage, suggest, invalidateSuggestion } =
     useAiSuggestion(setForm);
   const [formError, setFormError] = useState("");
@@ -141,7 +158,7 @@ export default function DashboardPage() {
             ? "Solicitud actualizada correctamente."
             : "Solicitud creada correctamente.",
       });
-      refresh();
+      refresh({ firstPage: id === undefined });
     } catch (error) {
       if (error instanceof ApiError && (error.status === 404 || error.timedOut))
         refresh();
@@ -285,7 +302,9 @@ export default function DashboardPage() {
           <div className="section-heading list-heading">
             <div>
               <span className="eyebrow">PANEL DE SOLICITUDES</span>
-              <h2 id="list-heading">Solicitudes</h2>
+              <h2 id="list-heading" tabIndex={-1}>
+                Solicitudes
+              </h2>
               <p>Consulta y gestiona las solicitudes registradas.</p>
             </div>
             {mobile && (
@@ -308,25 +327,63 @@ export default function DashboardPage() {
             )}
           </div>
           {notice && (
-            <p
+            <div
               className={`notice${notice.type === "error" ? " notice-error" : ""}`}
-              role={notice.type === "error" ? "alert" : "status"}
             >
-              {notice.text}
-            </p>
+              <span role={notice.type === "error" ? "alert" : "status"}>
+                {notice.text}
+              </span>
+              {notice.type === "success" && (
+                <button
+                  type="button"
+                  className="notice-close"
+                  aria-label="Cerrar notificación"
+                  onClick={() => {
+                    setNotice(null);
+                    document.getElementById("list-heading")?.focus();
+                  }}
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
+              )}
+            </div>
           )}
-          <RequestList
-            requests={requests}
+          <SearchFilters
             filters={filters}
-            loading={loading}
-            error={listError}
-            busy={saving}
-            editingId={editing?.id}
+            search={search}
+            searchError={searchError}
             onFilters={changeFilters}
-            onEdit={startEdit}
-            onDelete={(request) => setConfirmation({ kind: "delete", request })}
-            onRetry={refresh}
+            onSearch={changeSearch}
+            onClear={clearFilters}
           />
+          {!searchError && (
+            <>
+              <div className="list-update-status" role="status">
+                {loading && hasData ? "Actualizando resultados..." : ""}
+              </div>
+              <RequestList
+                requests={requests}
+                total={total}
+                hasData={hasData}
+                loading={loading}
+                error={listError}
+                busy={saving}
+                editingId={editing?.id}
+                onEdit={startEdit}
+                onDelete={(request) => setConfirmation({ kind: "delete", request })}
+                onRetry={() => refresh()}
+              />
+              {(loading || !listError) && (
+                <Pagination
+                  page={page}
+                  total={total}
+                  totalPages={totalPages}
+                  loading={loading}
+                  onPage={changePage}
+                />
+              )}
+            </>
+          )}
         </section>
       </main>
       {mobile && !reviewingList && (mobileFormOpen || dirty || !!editing) && (

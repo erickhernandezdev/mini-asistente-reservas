@@ -5,5 +5,5 @@
 - Clasificación con IA y pruebas completas: OpenRouter, modelo configurable `nvidia/nemotron-3.5-super-vl:free` por defecto, timeout de 10 s y validación Zod sin escritura en BD.
 - El prompt define las categorías con ejemplos; averías y reparaciones de mantenimiento se clasifican como `otro`.
 - Proyecto demo sin datos reales: el formulario debe indicar que es un entorno de prueba y que no se deben ingresar datos personales reales.
-- Backend de búsqueda y paginación probado: normaliza texto a NFC y consulta conteo y elementos por separado (pueden diferir ante escrituras concurrentes); queda pendiente adaptar el frontend al objeto paginado.
-- Frontend de Recepción con CRUD y filtros, validación Zod, `PATCH` de campos modificados y tiempos límite; la IA es opcional y se cancela al descartar o enviar el formulario.
+- Búsqueda y paginación en servidor: texto normalizado a NFC y conteo y elementos consultados por separado (pueden diferir ante escrituras concurrentes).
+- Frontend de Recepción con CRUD, búsqueda, filtros y paginación; conserva resultados durante actualizaciones y mantiene accesible la navegación. La IA sigue siendo opcional y se cancela al descartar o enviar el formulario.

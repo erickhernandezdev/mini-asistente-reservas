@@ -1,20 +1,14 @@
-import {
-  categories,
-  categoryLabels,
-  priorityLabels,
-  statuses,
-  statusLabels,
-} from "../types/request";
-import type { Filters, RequestRecord } from "../types/request";
+import { categoryLabels, priorityLabels, statusLabels } from "../types/request";
+import type { RequestRecord } from "../types/request";
 
 interface Props {
   requests: RequestRecord[];
-  filters: Filters;
+  total: number;
+  hasData: boolean;
   loading: boolean;
   error: string;
   busy: boolean;
   editingId?: number;
-  onFilters: (filters: Filters) => void;
   onEdit: (request: RequestRecord) => void;
   onDelete: (request: RequestRecord) => void;
   onRetry: () => void;
@@ -22,64 +16,24 @@ interface Props {
 
 export default function RequestList({
   requests,
-  filters,
+  total,
+  hasData,
   loading,
   error,
   busy,
   editingId,
-  onFilters,
   onEdit,
   onDelete,
   onRetry,
 }: Props) {
   return (
-    <>
-      <div className="filters">
-        <label className="field">
-          Estado
-          <select
-            value={filters.status}
-            onChange={(e) =>
-              onFilters({
-                ...filters,
-                status: e.target.value as Filters["status"],
-              })
-            }
-          >
-            <option value="">Todos</option>
-            {statuses.map((status) => (
-              <option key={status} value={status}>
-                {statusLabels[status]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          Categoría
-          <select
-            value={filters.category}
-            onChange={(e) =>
-              onFilters({
-                ...filters,
-                category: e.target.value as Filters["category"],
-              })
-            }
-          >
-            <option value="">Todas</option>
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {categoryLabels[category]}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {loading ? (
+    <div aria-busy={loading}>
+      {loading && !hasData ? (
         <div className="list-state" role="status">
           <span className="spinner" aria-hidden="true" /> Cargando
           solicitudes...
         </div>
-      ) : error ? (
+      ) : error && !loading ? (
         <div className="list-state" role="alert">
           <p>{error}</p>
           <button
@@ -95,11 +49,31 @@ export default function RequestList({
           <span className="empty-icon" aria-hidden="true">
             ◇
           </span>
-          <strong>No hay solicitudes para mostrar</strong>
-          <p>Prueba con otros filtros o crea una nueva solicitud.</p>
+          {total === 0 ? (
+            <>
+              <strong>No hay solicitudes para mostrar</strong>
+              <p>
+                Prueba con otra búsqueda o filtros, o crea una nueva solicitud.
+              </p>
+            </>
+          ) : (
+            <>
+              <strong>No se pudieron mostrar solicitudes en esta página</strong>
+              <p>El listado puede haber cambiado. Intenta actualizarlo.</p>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={onRetry}
+              >
+                Actualizar listado
+              </button>
+            </>
+          )}
         </div>
       ) : (
-        <div className="request-list">
+        <div
+          className={`request-list${loading ? " request-list-updating" : ""}`}
+        >
           {requests.map((item) => (
             <article
               className={`request-card${editingId === item.id ? " request-card-editing" : ""}`}
@@ -143,8 +117,10 @@ export default function RequestList({
                   ) : (
                     <button
                       type="button"
-                      disabled={busy}
-                      onClick={() => onEdit(item)}
+                      aria-disabled={busy || loading}
+                      onClick={() => {
+                        if (!busy && !loading) onEdit(item);
+                      }}
                       aria-label={`Editar solicitud de ${item.guestName}`}
                     >
                       Editar
@@ -153,8 +129,10 @@ export default function RequestList({
                   <button
                     type="button"
                     className="delete-action"
-                    disabled={busy}
-                    onClick={() => onDelete(item)}
+                    aria-disabled={busy || loading}
+                    onClick={() => {
+                      if (!busy && !loading) onDelete(item);
+                    }}
                     aria-label={`Eliminar solicitud de ${item.guestName}`}
                   >
                     Eliminar
@@ -165,6 +143,6 @@ export default function RequestList({
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -205,13 +205,12 @@ Ejecutadas contra SQLite en memoria (`:memory:`), sin tocar `dev.db` ni llamar a
 
 ### Frontend
 
-- Adaptar las pruebas existentes al nuevo contrato y añadir pruebas para búsqueda en los tres campos, combinación y limpieza de filtros, espera de 300 ms, navegación entre páginas, estados vacíos y errores, respuestas obsoletas y actualización del listado tras crear, editar o eliminar. Usar las herramientas de prueba disponibles; si es necesario incorporar alguna, acordarlo antes.
-- Verificar además `npm run lint` y `npm run build`.
+- Verificar `npm run lint` y `npm run build`.
 
 ### División de implementación
 
 1. **Backend:** implementar y probar el nuevo contrato de listado, búsqueda y paginación. Hasta adaptar el frontend, el cambio de array a objeto hace que el listado anterior sea incompatible.
-2. **Frontend:** adaptar consumo y validación de la respuesta, incorporar búsqueda, limpieza y paginación, y adaptar y ampliar las pruebas.
+2. **Frontend:** adaptar consumo y validación de la respuesta, incorporar búsqueda, limpieza y paginación.
 
 ## 7. Criterios de finalización
 

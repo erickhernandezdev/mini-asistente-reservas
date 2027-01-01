@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { classificationSchema, requestRecordSchema } from "../schemas/request";
+import {
+  classificationSchema,
+  paginatedRequestsSchema,
+  requestRecordSchema,
+} from "../schemas/request";
 import type { RequestChanges, ValidRequest } from "../schemas/request";
 import type { Filters } from "../types/request";
 
@@ -85,15 +89,19 @@ const json = (method: string, body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 });
 
+const PAGE_SIZE = 6;
+
 export const api = {
-  list(filters: Filters, signal: AbortSignal) {
+  list(filters: Filters, search: string, page: number, signal: AbortSignal) {
     const params = new URLSearchParams();
     if (filters.status) params.set("status", filters.status);
     if (filters.category) params.set("category", filters.category);
-    const query = params.toString();
+    if (search) params.set("search", search);
+    params.set("page", String(page));
+    params.set("pageSize", String(PAGE_SIZE));
     return request(
-      `/requests${query ? `?${query}` : ""}`,
-      z.array(requestRecordSchema),
+      `/requests?${params}`,
+      paginatedRequestsSchema,
       { signal },
     );
   },
