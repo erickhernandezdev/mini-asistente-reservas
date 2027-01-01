@@ -146,17 +146,24 @@ Endpoint **desacoplado**: analiza el texto con el LLM desde el backend y **no es
 
 - **Filtros:** Selectores para filtrar por `status` (Todos / Pendiente / En progreso / Resuelta) y `category` (Todas / Limpieza / Restaurante / Transporte / Otro).
 - **Listado (`RequestList`):** Muestra `guestName`, `room`, `description`, badges de `category`, `priority` y `status`, fecha y acciones **Editar** y **Eliminar**.
-- **Acción principal:** Botón **Nueva solicitud** que abre/muestra `RequestForm`.
+- **Escritorio:** dos columnas, con el formulario siempre visible a la izquierda y el listado ligeramente más ancho a la derecha. El formulario está en modo creación por defecto, sin botón adicional de nueva solicitud.
+- **Móvil:** se muestra el listado y el botón **Crear solicitud**; crear y editar abren `RequestForm` en un modal.
+- Al editar, el formulario carga los datos de la solicitud; **Guardar cambios** abre una confirmación antes de actualizar. Eliminar también requiere confirmación en un modal.
+- La solicitud en edición se identifica en su card y en el formulario; se indican los cambios sin guardar y se puede cancelar la edición tanto junto al título en escritorio como al final del formulario.
+- Si hay cambios sin guardar, se solicita confirmación antes de descartarlos.
+- Las ediciones envían únicamente los campos modificados; si no hay cambios, no se realiza un `PATCH`. Cambios concurrentes sobre un mismo campo pueden sobrescribirse.
+- Si una operación supera el tiempo de espera, se actualiza el listado y se advierte que podría completarse más tarde. En móvil se puede consultar el listado sin descartar el formulario.
 
 ### Formulario de creación / edición (`RequestForm`)
 
 - Campos: `guestName`, `room`, `description`, **`category`**, **`priority`** y `status` (default `"pendiente"`).
 - **`category` y `priority` están siempre visibles y editables.**
 - Botón **"Sugerir con IA"**:
-  1. Valida que `description` tenga texto; si no, avisa sin llamar a la API.
+  1. Valida que `description` tenga entre 5 y 512 caracteres tras recortar espacios; si no, avisa sin llamar a la API.
   2. Llama a `POST /api/ai/classify` y muestra estado de carga (deshabilitando el botón mientras responde).
   3. **Éxito:** Autocompleta `category` y `priority` con la etiqueta **"Sugerido por IA"**, permitiendo editarlos antes de guardar.
   4. **Error (`503` / timeout / red):** Muestra un aviso discreto y **permite guardar manualmente sin bloquear el formulario**.
+  5. Si cambia la descripción, categoría o prioridad, o se envía o cierra el formulario, se cancela la espera de la sugerencia y se ignoran respuestas anteriores.
 
 ## 6. Criterios de pruebas (Vitest + Supertest)
 

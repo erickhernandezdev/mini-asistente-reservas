@@ -5,4 +5,4 @@
 - Clasificación con IA y pruebas completas: OpenRouter, modelo configurable `nvidia/nemotron-3.5-super-vl:free` por defecto, timeout de 10 s y validación Zod sin escritura en BD.
 - El prompt define las categorías con ejemplos; averías y reparaciones de mantenimiento se clasifican como `otro`.
 - Proyecto demo sin datos reales: el formulario debe indicar que es un entorno de prueba y que no se deben ingresar datos personales reales.
-- Siguiente bloque: Flujo de UI (aún sin implementar)
+- Frontend de Recepción completo: CRUD y filtros, validación Zod, `PATCH` de campos modificados y tiempos límite; la IA es opcional y se cancela al descartar o enviar el formulario.

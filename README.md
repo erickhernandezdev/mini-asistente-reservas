@@ -57,3 +57,23 @@ npm test
 ```
 
 Las pruebas usan SQLite en memoria y simulan OpenRouter; no utilizan la base local ni las credenciales del proyecto y no hacen llamadas al LLM.
+
+## Frontend de Recepción
+
+Con el backend en marcha, instala las dependencias y arranca Vite desde `frontend/`:
+
+```sh
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173`. Por defecto, el frontend se conecta a `http://localhost:3000/api`. Para utilizar otra URL, define `VITE_API_BASE_URL` en el entorno de Vite antes de iniciarlo; el navegador debe poder acceder a esa URL y el backend debe permitir el origen del frontend mediante `CORS_ORIGIN`. No incluyas credenciales en variables `VITE_`, ya que se exponen al navegador.
+
+En escritorio el formulario permanece junto al listado; en móvil se abre en un modal. La IA solo propone valores y su indisponibilidad no impide guardar manualmente. La aplicación es una demo: usa únicamente datos ficticios y no introduzcas datos personales reales.
+
+Para verificar el frontend desde `frontend/`:
+
+```sh
+npm run lint
+npm run build
+```
