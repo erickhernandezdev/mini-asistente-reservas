@@ -1,0 +1,20 @@
+.form-card, .request-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 4px 18px var(--color-shadow); }
+.form-grid, .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.field { display: flex; flex-direction: column; min-width: 0; gap: 8px; font-size: .8rem; font-weight: 650; }
+.field-wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { width: 100%; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-input-border); border-radius: 6px; padding: 11px 12px; min-height: 43px; font-size: .875rem; font-weight: 400; }
+.field textarea { resize: vertical; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: var(--color-muted); opacity: .85; }
+.field-hint { color: var(--color-muted); text-align: right; font-size: .72rem; font-weight: 400; }
+.button { border: 1px solid transparent; border-radius: 6px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 43px; padding: 10px 16px; font-size: .83rem; font-weight: 650; line-height: 1.25; transition: opacity .15s, background-color .15s; }
+.button:hover:not(:disabled) { opacity: .85; }
+.button:disabled { opacity: .55; }
+.button-primary { background: var(--color-text); color: var(--color-surface); }
+.button-secondary { background: var(--color-surface); color: var(--color-text); border-color: var(--color-input-border); }
+.button-danger { background: var(--color-danger); color: var(--color-surface); }
+.button-ai { color: var(--color-accent-dark); border-color: var(--color-accent); background: var(--color-accent-soft); }
+.button-ai span:not(.spinner) { font-size: 1rem; }
+.spinner { display: inline-block; flex: 0 0 auto; width: 15px; height: 15px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } .field-wide { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

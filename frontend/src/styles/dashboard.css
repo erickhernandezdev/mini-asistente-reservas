@@ -1,0 +1,22 @@
+.site-header { min-height: 78px; display: flex; justify-content: center; align-items: center; gap: 12px; background: var(--color-header); color: var(--color-surface); }
+.site-header h1 { font-size: 1.05rem; font-weight: 650; letter-spacing: .01em; }
+.dashboard { width: min(1320px, 100%); margin: 0 auto; padding: 48px 40px 72px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 42px; }
+.section-heading { min-height: 103px; margin-bottom: 20px; }
+.section-heading h2 { font-size: 1.65rem; letter-spacing: -.035em; line-height: 1.2; margin: 8px 0; }
+.section-heading p { color: var(--color-muted); font-size: .9rem; line-height: 1.5; }
+.form-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cancel-edit-top { border: 0; padding: 6px 0; background: transparent; color: var(--color-accent-dark); font-size: .8rem; font-weight: 650; }
+.cancel-edit-top:hover:not(:disabled) { text-decoration: underline; }
+.cancel-edit-top:disabled { opacity: .55; }
+.editing-context { color: var(--color-muted); font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.editing-context p { color: inherit; }
+.unsaved-indicator { display: inline-block; color: var(--color-accent-dark); font-size: .75rem; font-weight: 650; margin-top: 5px; }
+.unsaved-indicator:empty { display: none; }
+.form-modal .editing-context { margin-bottom: 18px; }
+.eyebrow { color: var(--color-accent-dark); font-size: .67rem; letter-spacing: .13em; font-weight: 750; }
+.list-heading { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
+.notice { background: var(--color-surface); border-left: 3px solid var(--color-accent); padding: 12px 14px; margin-bottom: 16px; font-size: .82rem; line-height: 1.5; }
+.notice-error { border-left-color: var(--color-danger); color: var(--color-danger); background: var(--color-danger-soft); }
+@media (max-width: 1000px) { .dashboard { padding-inline: 24px; gap: 24px; } .list-heading { align-items: flex-start; flex-direction: column; } .section-heading { min-height: 130px; } }
+@media (max-width: 800px) { .site-header { min-height: 68px; } .dashboard { display: block; padding: 32px 18px 48px; } .form-column { display: none; } .section-heading { min-height: 0; } .list-heading { flex-direction: row; align-items: center; margin-bottom: 24px; } .new-button { white-space: nowrap; } }
+@media (max-width: 480px) { .list-heading { align-items: stretch; flex-direction: column; } .list-heading .button { align-self: flex-start; } }

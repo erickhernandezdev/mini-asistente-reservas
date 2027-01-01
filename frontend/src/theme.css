@@ -1,0 +1,22 @@
+:root {
+  --color-text: #1d1d1b;
+  --color-header: #1d1d1b;
+  --color-background: #f4f3f4;
+  --color-surface: #ffffff;
+  --color-accent: #f26822;
+  --color-accent-dark: #a63c09;
+  --color-accent-soft: #fff3ec;
+  --color-muted: #686866;
+  --color-border: #e5e3e1;
+  --color-input-border: #c9c7c4;
+  --color-neutral-soft: #f2f1f0;
+  --color-focus: #ab480f;
+  --color-danger: #a22525;
+  --color-danger-soft: #fceaea;
+  --color-warning: #805600;
+  --color-warning-soft: #fff3cd;
+  --color-success: #21663d;
+  --color-success-soft: #e6f4eb;
+  --color-backdrop: rgb(29 29 27 / 55%);
+  --color-shadow: rgb(29 29 27 / 5%);
+}
